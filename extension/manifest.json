@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "ScholarChain - Scholarship Scam Detector",
+  "version": "0.1.0",
+  "description": "Detect suspicious scholarship websites in real time using AI and blockchain-verified data.",
+  "permissions": ["activeTab", "storage", "notifications"],
+  "host_permissions": ["<all_urls>"],
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "ScholarChain"
+  },
+  "background": {
+    "service_worker": "background/background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content/analyzer.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
+
